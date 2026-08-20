@@ -1,0 +1,46 @@
+import json
+import os
+import random
+import subprocess
+import sys
+import time
+from datetime import data, datetime
+import tkinter as tk
+
+APP_NAME = "Wordify"
+SAVE_PATH = os.path.join(os.path.expanduser("~"), ".wordify.json")
+COLS = 5
+LEVELS = {
+    "chiil": {"rows": 7, "forced_hard": False, "label": "chill"},
+    "classic": {"rows": 6, "forced_hard": False, "label": "classic"},
+    "brutal": {"rows": 5, "forced_hard": True, "label": "brutal"},
+}
+STARTING_HINTS = 3
+HINTS_PER_WIN = 1
+ORDINALS = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th"]
+# THE WORDDSS
+RAW_PACKS = {
+    "outer space": """
+    comet orbit solar lunar quark flare prove rover giant dwarf crest tidal light radio pulse space """,
+    "the kitchen": """
+    bacon flour mango olive spice sugar dough grill roast whisk syrup bread thyme basical cocoa honey melon pasta salad toast curry onion lemon peach cream sauce """,
+    "outdoors": """
+creek stone birch marsh cliff frost bloom tulip river cloud delta ridge brook aspen cedar maple grass field storm shore trail beach dunes fjord """,
+    "creatures": """
+koala zebra raven moose otter snail gecko finch tiger hyena camel sloth viper robin crane mouse shark whale bison lemur eagle goose skunk trout """,
+    "feelings": """
+brave jolly weary proud eager tense sweet happy moody giddy angry cross bored merry alert antsy dizzy lucky needy sassy witty quiet upset """,
+    "music": """
+chord tempo piano flute drumbs lyric banjo viola tenor disco remix brass opera blues waltz choir organ scale sharp verse """,
+    "sports": """
+skate cleat court medal coach arena rugby derby vault relay track pitch score match rally serve swing bench """,
+    "tech": """
+pixel cache debug cloud robot laser modem cyber array logic bytes video email patch stack queue proxy token virus mouse """,
+    "colours": """
+amber coral ivory olive beige khaki mauve azure lilac peach slate cream ebony sepia taupe bluse """,
+    "weather": """
+storm sunny cloud sleet misty front gusty balmy chill frost blaze humid drift flood muggy """,
+}
+# words that are legal to type but never chosen as the answerr
+RAW_EXTRA = """
+crane slate adieu audio raise arise stare trace roast trail about wthere which their would could other after first these thing world where being every great might shall still those under while young water house night sound point piece paper party plant power price train trust truth uncle union unity upper urban usage valid value voice waste watch wheat wheel white whole whose woman worse worth wound write wrong crate plumb waltz ninja trove glide swoop brisk chalk dwell ember flock grasp hinge jolly knack kiosk latch nudge onset petal quill relic sonic usher vigor wince yield zonal amber charm draft evoke gruel hasty ideal jumbo mimic nomad ounce prism quota shard tulip vocal widow blaze cramp donut fable gloom hover inlay joust noble optic pouch quiet rusty spine thorn salet soare least stole irate cameo dolly eight fudge gravy happy input jelly knife llama moist noise ocean pride queen ruler sight tiger ultra vapor wagon xerox yacht zesty acorn badge candy dance elbow fancy glove honey igloo joker karma label money nurse olive pilot quirk river straw tulip udder """
